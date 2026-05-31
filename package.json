@@ -1,53 +1,19 @@
-# GitHubsiz real internet server
-
-GitHub ishlatmasdan DigNets'ni internetga chiqarishning eng tez yo'li:
-
-```powershell
-.\start-dignets-public.ps1
-```
-
-Yoki Windows'da ikki marta bosing:
-
-```text
-Run-DigNets-Public.bat
-```
-
-Bu script:
-
-1. DigNets serverni kompyuteringizda ishga tushiradi.
-2. Cloudflare Quick Tunnel orqali public HTTPS link yaratadi.
-3. Sizga `https://something.trycloudflare.com` ko'rinishida link beradi.
-4. Odamlar shu linkdan kirib ro'yxatdan o'tadi va xabar yozadi.
-
-Muhim:
-
-- Kompyuter yoniq turishi kerak.
-- Script oynasi yopilmasligi kerak.
-- Internet uzilsa link ham uziladi.
-- Bu test va MVP uchun juda qulay.
-- Katta production uchun Render/VPS/PostgreSQL kerak bo'ladi.
-
-## Telefon va noutbukda ishlashi
-
-Public tunnel link telefon, noutbuk va boshqa qurilmalarda ishlaydi.
-
-Lokal Wi-Fi ichida ishlatish:
-
-```powershell
-.\start-dignets-local.ps1
-```
-
-U sizga `http://192.168...:5177` link beradi. Bu faqat bitta Wi-Fi ichida ishlaydi.
-
-## Nega bu Telegramga o'xshab ishlaydi?
-
-Telegramda ham hamma userlar bitta public serverga ulanadi. Bu script sizning kompyuteringizni vaqtinchalik public server qiladi. Public link orqali kelgan userlar bitta server va bitta database ichida ko'rinadi.
-
-## Doimiy real server qilish
-
-Doimiy qilish uchun:
-
-- Render/Railway/VPS ishlatish.
-- Database'ni PostgreSQL qilish.
-- Upload fayllarni Cloudflare R2/S3'ga chiqarish.
-- Domain ulash: masalan `dignets.uz`.
+{
+  "name": "dignets",
+  "version": "1.0.0",
+  "description": "DigNets social messenger MVP: Telegram-style chats plus Instagram-style media feed.",
+  "private": true,
+  "scripts": {
+    "build": "echo 'Static site, no build step required'"
+  },
+  "keywords": [
+    "social",
+    "messenger",
+    "startup"
+  ],
+  "author": "DigNets",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
